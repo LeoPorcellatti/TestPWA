@@ -1,0 +1,39 @@
+## PWA
+
+Permite setear el concepto de service worker (trabajadores de servicio)
+
+Añadidos a nuestras aplicaciones web que le dan profundidad a como funciona.
+
+Angular nos da las herramientas para agregar a través de:
+
+ng add @angular/pwa
+
+(dar que si a lo que pide)
+
+Cambia la configuración de nuestro proyecto para que se adapte a PWA.
+
+- A nivel App debo configurar para que funcione en el modo desarrollo:
+
+//enabled: !isDevMode(),
+enabled: true,
+
+## Service Worker
+
+Archivo de configuración que ayuda a mejorar el rendimiento de nuestras aplicaciones.
+
+Se va a encargar de que no pase lo innecesario.
+
+Ej: al entrar a google (guarda cierta cantidad de datos en nuestra pc, como cache o imagenes) Cada vez que entra a google en lugar de cargar la imagen, la guarda en la pc del cliente y la carga desde ahi.
+
+El estandar de 2 segundos de carga es mucho (debería ser más rápido)
+
+- Es un script que intercepta y controla como un navegador maneja las solicitudes y almacenamiento en cache.
+
+- Podemos definir como se controla y cuando actualizar o no.
+
+- Puedo definir cuanto tiempo se almacena algo en cache, cuando utilizar algo del cache o del servidor (por ejemplo en caso de cambios)
+
+- REGLAS:
+
+* En grupos de assets, se hace un prefetch y se va a encargar de guardarlos se usen o no. (archivos css, js, entre otros)
+* Se hace un prefetch de forma lazy de imagenes
